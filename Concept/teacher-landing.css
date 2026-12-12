@@ -51,10 +51,11 @@ h1{font-size:clamp(40px,4.2vw,60px);line-height:1.36;letter-spacing:-3.8px;margi
 .spark-two{bottom:0;left:29%;color:#91bce2;font-size:60px}
 .ring{position:absolute;width:65px;height:65px;border:16px solid var(--green);bottom:0;left:6%;border-radius:50%}
 .values-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.values{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:25px;font-size:15px}
-.values span{display:flex;align-items:center;gap:55px}
-.values i{font-style:normal;color:var(--green);font-size:25px}
-.values strong{font-size:18px}
+/* 문구 넷이 한 문장으로 읽히게 가운데로 모으고, 좁으면 자연스럽게 줄을 바꾼다 */
+.values{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;padding-block:25px;font-size:17px}
+.values span{display:flex;align-items:center;gap:18px}
+.values i{font-style:normal;color:var(--green);font-size:22px;line-height:1}
+.values strong{font-size:19px}
 .section{padding-block:95px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
 h2{font-size:36px;line-height:1.4;letter-spacing:-1.8px;margin:0;font-weight:700}
@@ -116,7 +117,6 @@ nav{gap:18px}
 .brand-sub{display:none}
 h1{font-size:46px}
 .hero-actions{gap:15px;flex-wrap:wrap}
-.values span{gap:22px}
 .collage{height:470px}
 .spark-one{right:auto;left:38%;top:-3%;font-size:64px}
 .word-badge{width:105px;height:105px;font-size:24px}
@@ -139,10 +139,10 @@ h1{font-size:clamp(38px,8vw,53px);letter-spacing:-2.8px}
 .intro{font-size:16px;margin:22px 0}
 .hero-actions{gap:20px}
 .collage{height:440px;max-width:500px;width:100%;margin:auto}
-.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-block:20px;font-size:12px}
-.values span{justify-content:space-between;gap:10px}
-.values i{font-size:20px}
-.values strong{font-size:14px;text-align:right}
+.values{gap:6px 12px;padding-block:20px;font-size:15px}
+.values span{gap:12px}
+.values i{font-size:18px}
+.values strong{font-size:16px}
 .section{padding-block:60px}
 .section-heading{display:block;margin-bottom:28px}
 .section-heading>p{font-size:15px;margin:20px 0 0}
