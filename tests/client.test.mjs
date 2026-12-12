@@ -239,3 +239,31 @@ describe('교사 공개 프로필 (서비스 확장 1단계)', () => {
     assert.equal(w.__pwned, undefined);
   });
 });
+
+describe('학생 화면 배치 (2026-12-12 디자인 검토)', () => {
+  // 교사 세션 안에서 학생 Anna가 어휘 4개짜리 단원을 공부하는 상태
+  const STUDENT_SETUP = `
+    state.currentUser = { uid: 'tA', name: '교사', approved: true };
+    state.currentStudent = 'Anna';
+    state.units = [{ id: 7, title: '7단원 - 공원', level: 'basic', grammar: [], quizzes: [], vocabulary: [
+      { word: '공원', emoji: '🌿', translations: { en: 'park' } },
+      { word: '도서관', emoji: '📚', translations: { en: 'library' } },
+      { word: '박물관', emoji: '🏛', translations: { en: 'museum' } },
+      { word: '영화관', emoji: '🎦', translations: { en: 'cinema' } }
+    ] }];
+    state.sharedUnits = [];
+    state.currentUnitId = 7;
+  `;
+
+  test('게임 중에는 상단바를 빼서 종료 버튼이 하나만 남는다', () => {
+    const w = loadApp(makeFakeDb());
+    w.eval(STUDENT_SETUP + `startActivity('flashcard');`);
+    const app = w.document.getElementById('app');
+    assert.equal(app.querySelector('.topbar'), null);
+    const exits = [...app.querySelectorAll('button')].filter(b => b.textContent.includes('종료'));
+    assert.equal(exits.length, 1);
+
+    w.eval(`state.view = 'student-unit'; state.game = null; render();`);
+    assert.ok(app.querySelector('.topbar'));
+  });
+});

@@ -24,8 +24,7 @@ let state = {
 function render() {
   const app = $('#app');
   app.innerHTML = '';
-  app.appendChild(renderTopbar());
-  
+
   let v = state.view;
   const authViews = ['login', 'signup', 'forgot-password', 'loading'];
 
@@ -63,6 +62,9 @@ function render() {
     'student': renderStudent, 'student-unit': renderStudentUnit,
     'student-activity': renderStudentActivity, 'student-result': renderStudentResult
   };
+  // 게임 중에는 상단바를 빼고 게임 바만 둔다. 휴대폰에서 문제가 잘리지 않고 종료 버튼도 하나만 남는다.
+  // 위의 관문이 화면을 바꾼 뒤에 그려야 상단바가 실제로 보여 줄 화면을 따른다
+  if (v !== 'student-activity') app.appendChild(renderTopbar());
   if (map[v]) app.appendChild(map[v]());
 
   // Lucide SVG 아이콘 자동 렌더링 스레드 실행
