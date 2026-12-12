@@ -229,31 +229,16 @@ function renderStudentUnit() {
     el('i', { 'data-lucide': icon, style: 'width:18px; height:18px; color:var(--primary);' }), title
   ]);
 
-  if (unit.vocabulary.length > 0) {
-    panel.appendChild(section('book', '어휘'));
-    const vg = el('div', { class: 'activity-grid' });
-    ['flashcard', 'quiz', 'matching', 'linematch', 'dictation'].forEach(act => {
-      if (act !== 'flashcard' && act !== 'dictation' && unit.vocabulary.length < 4) return;
-      vg.appendChild(makeActivityTile(act, unit.id, 'vocab'));
-    });
-    panel.appendChild(vg);
-  }
-
-  if (unit.grammar.length > 0) {
-    panel.appendChild(section('book-open', '문법'));
-    const gg = el('div', { class: 'activity-grid' });
-    ['fillblank', 'sentorder', 'oxquiz'].forEach(act => {
-      gg.appendChild(makeActivityTile(act, unit.id, 'grammar'));
-    });
-    panel.appendChild(gg);
-  }
-
-  if (unit.quizzes.length > 0) {
-    panel.appendChild(section('file-text', '학습지 퀴즈'));
-    const qg = el('div', { class: 'activity-grid' });
-    qg.appendChild(makeActivityTile('pdfquiz', unit.id, 'pdfquiz'));
-    panel.appendChild(qg);
-  }
+  // 보여 줄 활동은 진도 계산과 같은 목록(getUnitActivities)에서 꺼낸다
+  const acts = getUnitActivities(unit);
+  [['vocab', 'book', '어휘'], ['grammar', 'book-open', '문법'], ['pdfquiz', 'file-text', '학습지 퀴즈']].forEach(([type, icon, title]) => {
+    const list = acts.filter(act => ACTIVITIES[act].type === type);
+    if (list.length === 0) return;
+    panel.appendChild(section(icon, title));
+    const grid = el('div', { class: 'activity-grid' });
+    list.forEach(act => grid.appendChild(makeActivityTile(act, unit.id, type)));
+    panel.appendChild(grid);
+  });
 
   root.appendChild(panel);
   return root;

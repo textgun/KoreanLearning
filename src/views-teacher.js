@@ -1101,11 +1101,13 @@ async function saveWithAutoTranslate(unit) {
 const BADGE_NAMES = { perfect: '완벽주의자', combo10: '🔥 10연속', xp500: '⭐ XP 500', level5: '🏆 Lv.5 달성' };
 let _progressCache = null;
 
+// 학생 단원 화면에 보이는 활동 목록(보이는 순서). 학생 화면과 진도 계산이 모두 이 목록을 써야 숫자가 맞는다
 function getUnitActivities(unit) {
   const acts = [];
   if (unit.vocabulary.length > 0) {
     acts.push('flashcard');
-    if (unit.vocabulary.length >= 4) { acts.push('quiz'); acts.push('matching'); }
+    if (unit.vocabulary.length >= 4) acts.push('quiz', 'matching', 'linematch');
+    acts.push('dictation');
   }
   if (unit.grammar.length > 0) { acts.push('fillblank'); acts.push('sentorder'); acts.push('oxquiz'); }
   if ((unit.quizzes || []).length > 0) acts.push('pdfquiz');

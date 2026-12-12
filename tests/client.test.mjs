@@ -280,4 +280,16 @@ describe('학생 화면 배치 (2026-12-12 디자인 검토)', () => {
     assert.equal(panel.querySelector('summary .grammar-chip').textContent, '~에서 (장소)');
     assert.ok(panel.querySelector('.student-grammar-card').textContent.includes('place particle'));
   });
+
+  test('진도 계산은 학생 단원 화면에 보이는 활동을 그대로 센다 (2026-09-15 검토 #14)', () => {
+    const w = loadApp(makeFakeDb());
+    w.eval(STUDENT_SETUP + `state.view = 'student-unit'; render();`);
+    const shown = [...w.document.querySelectorAll('.activity-tile .name')].map(n => n.textContent);
+    const acts = [...w.eval(`getUnitActivities(state.units[0])`)];
+    assert.deepEqual(shown, acts.map(a => w.eval(`ACTIVITIES['${a}'].name`)));
+    assert.ok(acts.includes('linematch') && acts.includes('dictation'));
+    const p = w.eval(`calcUnitProgress({ '7_dictation': 50, '7_linematch': 30 }, state.units[0])`);
+    assert.equal(p.done, 2);
+    assert.equal(p.total, 5);
+  });
 });
