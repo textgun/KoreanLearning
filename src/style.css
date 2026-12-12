@@ -634,6 +634,80 @@ label {
   align-items: center;
 }
 
+/* 단원 화면의 문법 설명. 기본은 접어 두고 패턴 이름만 보여 줘서 활동 카드가 위로 올라오게 한다 */
+.student-grammar-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.student-grammar-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.student-grammar-panel > summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.student-grammar-panel[open] > summary {
+  margin-bottom: 18px;
+}
+
+.student-grammar-panel h3 {
+  margin-bottom: 10px;
+}
+
+.grammar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grammar-chip {
+  padding: 4px 12px;
+  color: var(--primary-dark);
+  background: var(--green-soft);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.grammar-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 6px 14px;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.grammar-toggle svg {
+  transition: transform 0.2s;
+}
+
+.student-grammar-panel[open] .grammar-toggle svg {
+  transform: rotate(180deg);
+}
+
+.student-grammar-panel .when-open,
+.student-grammar-panel[open] .when-closed {
+  display: none;
+}
+
+.student-grammar-panel[open] .when-open {
+  display: inline;
+}
+
 .student-grammar-card {
   margin-bottom: 10px;
   padding: 16px 18px;
@@ -1455,6 +1529,16 @@ label {
   .match-card {
     min-height: 88px;
     font-size: 0.86rem;
+  }
+
+  /* 한 줄에 하나씩이면 활동 9개가 화면 몇 장을 차지한다 */
+  .activity-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .activity-tile {
+    min-height: 136px;
   }
 }
 

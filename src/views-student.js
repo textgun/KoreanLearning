@@ -185,11 +185,22 @@ function renderStudentUnit() {
   head.appendChild(descEl);
   root.appendChild(head);
 
-  // 문법 설명 패널 (활동 목록보다 먼저 표시)
+  // 문법 설명 패널 (활동 목록보다 먼저 표시).
+  // 펼쳐 두면 휴대폰에서 활동 카드가 화면 두 장 아래로 밀려나서 패턴 이름만 보이게 접어 둔다
   if (unit.grammar.length > 0) {
-    const grPanel = el('div', { class: 'panel student-grammar-panel' });
-    grPanel.appendChild(el('p', { class: 'eyebrow' }, 'GRAMMAR NOTE'));
-    grPanel.appendChild(el('h3', { style: 'margin-bottom:14px' }, '오늘의 문법'));
+    const grPanel = el('details', { class: 'panel student-grammar-panel' });
+    grPanel.appendChild(el('summary', {}, [
+      el('div', {}, [
+        el('p', { class: 'eyebrow' }, 'GRAMMAR NOTE'),
+        el('h3', {}, '오늘의 문법'),
+        el('div', { class: 'grammar-chips' }, unit.grammar.map(g => el('span', { class: 'grammar-chip' }, g.pattern)))
+      ]),
+      el('span', { class: 'grammar-toggle' }, [
+        el('span', { class: 'when-closed' }, '설명 보기'),
+        el('span', { class: 'when-open' }, '접기'),
+        el('i', { 'data-lucide': 'chevron-down', style: 'width:16px; height:16px; color:currentColor;' })
+      ])
+    ]));
 
     unit.grammar.forEach(g => {
       const card = el('div', { class: 'student-grammar-card' });

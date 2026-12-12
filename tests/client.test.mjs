@@ -266,4 +266,18 @@ describe('학생 화면 배치 (2026-12-12 디자인 검토)', () => {
     w.eval(`state.view = 'student-unit'; state.game = null; render();`);
     assert.ok(app.querySelector('.topbar'));
   });
+
+  test('단원 화면의 문법 설명은 접혀 있고 패턴 이름만 먼저 보인다', () => {
+    const w = loadApp(makeFakeDb());
+    w.eval(STUDENT_SETUP + `
+      state.units[0].grammar = [{ pattern: '~에서 (장소)', explanation: { en: 'place particle' },
+        examples: [{ ko: '공원에서 산책해요.', en: 'I walk in the park.' }] }];
+      state.view = 'student-unit'; render();
+    `);
+    const panel = w.document.querySelector('.student-grammar-panel');
+    assert.equal(panel.tagName, 'DETAILS');
+    assert.equal(panel.open, false);
+    assert.equal(panel.querySelector('summary .grammar-chip').textContent, '~에서 (장소)');
+    assert.ok(panel.querySelector('.student-grammar-card').textContent.includes('place particle'));
+  });
 });
