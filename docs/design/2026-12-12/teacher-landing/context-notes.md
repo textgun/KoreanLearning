@@ -66,3 +66,9 @@
 - 커밋된 내용(7ee742f)을 임시 폴더에 풀어 build.py 전체 빌드 성공. dist/teacher의 랜딩 HTML·CSS가 원본과 같고, 예시 3개·role="img" 3개·남은 feature-icon 0개. 랜딩·신청·개인정보·관리 화면의 참조 경로 모두 존재.
 - 1440px 예시 화면 높이 217·206·178px로 264px 상자 안에 잘림 없음. 820px 나란히, 375·320px 위아래 배치에서 잘림·가로 넘침 0. 휴대폰 페이지 높이 5,014px → 5,836px.
 - 배포(push)는 하지 않았다.
+
+### 배포
+
+- 2026-12-13 사용자가 "push해서 배포"를 골랐다. 74be38f..51c7d6b(커밋 2개)를 main에 push했다.
+- GitHub Actions 49041913335 completed/success.
+- 공개 주소 https://textgun.github.io/KoreanLearning/teacher/ 를 curl로 확인했다. 화면 예시 3개, role="img" 3개, "이름과 점수도 예시입니다" 안내가 있고 feature-icon은 남아 있지 않다. CSS에 .pv-screen 규칙이 있다. 앱 BUILD_ID는 '12-12 23:45 (51c7d6b)'(UTC 시각). 공개 화면 캡처는 하지 않았다.
