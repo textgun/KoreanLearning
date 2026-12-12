@@ -155,9 +155,10 @@ h2{font-size:29px}
 .feature-tag{margin-top:15px}
 .feature-number{right:0}
 .class-grid{grid-template-columns:1fr;gap:18px}
-.class-card{height:380px}
-.class-card img{object-position:center 35%}
-.class-card h3{font-size:26px}
+/* 세 장이 세로로 쌓이므로 사진 높이를 줄여 스크롤을 덜어 낸다 */
+.class-card{height:300px}
+.class-card img{object-position:center 12%}
+.class-card h3{font-size:22px;margin:12px 0 8px}
 .steps-section{grid-template-columns:1fr;gap:35px}
 .faq{grid-template-columns:1fr;padding-bottom:60px;gap:28px}
 .faq h2{font-size:26px}
