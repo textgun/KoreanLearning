@@ -64,6 +64,7 @@ h2{font-size:36px;line-height:1.4;letter-spacing:-1.8px;margin:0;font-weight:700
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .feature{border-top:1px solid #cfc3b7;padding:25px 4px 0;position:relative}
 .feature-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:26px}
+.feature-icon svg{width:24px;height:24px;color:var(--ink)}
 .green{background:#dbe9dd}
 .coral{background:#f7c6ad}
 .lavender{background:#e3ddf5}
