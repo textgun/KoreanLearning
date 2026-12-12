@@ -804,6 +804,38 @@ label {
   font-size: 0.88rem;
 }
 
+/* 단원 카드의 학생 진도 막대. 채움 색은 단계 색을 화면 코드에서 넣는다 */
+.unit-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.unit-progress-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  background: #ece4d6;
+  border-radius: 999px;
+}
+
+.unit-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.unit-progress-text {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.unit-progress.complete .unit-progress-text {
+  color: var(--green-deep);
+}
+
 .unit-tile .tile-arrow {
   position: absolute;
   top: 26px;

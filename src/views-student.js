@@ -108,6 +108,17 @@ function renderStudent() {
         tile.appendChild(el('div', { class: 'num', style: `color:${g.level.color}; background:${g.level.color}1a` }, String(i + 1).padStart(2, '0')));
         tile.appendChild(el('div', { class: 'title' }, u.title.replace(/^\d+(?:단원|단)?\s*-?\s*/, '')));
         tile.appendChild(el('div', { class: 'progress' }, `${u.vocabulary.length} 단어 · ${u.grammar.length} 문법 · ${(u.quizzes || []).length} 퀴즈`));
+        // 학생 진도. 교사 진도 현황과 같은 계산(최고 점수가 있는 활동 수)을 쓴다
+        const p = calcUnitProgress(state.stats.bestScores, u);
+        if (p) {
+          const complete = p.done === p.total;
+          tile.appendChild(el('div', { class: 'unit-progress' + (complete ? ' complete' : '') }, [
+            el('div', { class: 'unit-progress-track' }, [
+              el('div', { class: 'unit-progress-fill', style: `width:${p.pct}%; background:${g.level.color}` })
+            ]),
+            el('span', { class: 'unit-progress-text' }, complete ? '모두 완료' : `활동 ${p.done}/${p.total}`)
+          ]));
+        }
         tile.appendChild(el('span', { class: 'tile-arrow', 'aria-hidden': 'true' }, '→'));
         grid.appendChild(tile);
       });

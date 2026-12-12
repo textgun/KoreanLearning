@@ -292,4 +292,15 @@ describe('학생 화면 배치 (2026-12-12 디자인 검토)', () => {
     assert.equal(p.done, 2);
     assert.equal(p.total, 5);
   });
+
+  test('단원 카드에 학생의 활동 진도를 보여 준다', () => {
+    const w = loadApp(makeFakeDb());
+    w.eval(STUDENT_SETUP + `state.stats.bestScores = { '7_flashcard': 80, '7_quiz': 0 }; state.view = 'student'; render();`);
+    const app = w.document.getElementById('app');
+    assert.equal(app.querySelector('.unit-tile .unit-progress-text').textContent, '활동 1/5');
+    assert.equal(app.querySelector('.unit-tile .unit-progress-fill').style.width, '20%');
+
+    w.eval(`getUnitActivities(state.units[0]).forEach(a => state.stats.bestScores['7_' + a] = 50); render();`);
+    assert.equal(app.querySelector('.unit-tile .unit-progress-text').textContent, '모두 완료');
+  });
 });
